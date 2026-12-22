@@ -1,4 +1,4 @@
-name: Build LokOS Auto APK
+name: Build LokOS Auto v4.2 APK
 
 on:
   push:
@@ -47,10 +47,10 @@ jobs:
           echo "Building inside: $PROJECT_DIR"
           cd "$PROJECT_DIR"
           gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/LokOSAuto-v2.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/LokOSAuto-v4.2.apk"
 
       - name: Upload LokOSAuto APK
         uses: actions/upload-artifact@v4
         with:
           name: LokOSAuto-APK
-          path: LokOSAuto-v2.apk
+          path: LokOSAuto-v4.2.apk
